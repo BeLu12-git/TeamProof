@@ -1,0 +1,25 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f3f3ed; color: #202e33; font-family: "Inter", "Microsoft YaHei", sans-serif }
+main { max-width: 1050px; margin: auto; padding: clamp(20px, 5vw, 64px) }
+header span, .print small { font-weight: 700; letter-spacing: .08em }
+h1 { font-size: clamp(30px, 5vw, 56px); line-height: 1.12; margin: 20px 0 }
+header p { max-width: 48em; line-height: 1.7 }
+.controls { border-block: 1px solid #aab4ae; margin: 30px 0 20px; padding: 16px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap }
+#roster { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,235px),1fr)); gap: 16px }
+article { background: #fff; border: 1px solid #c6cdc7 }
+.print { background: #273855; color: #fff; display: grid; text-align: center; padding: 24px 10px; min-height: 175px; align-content: center; overflow-wrap: anywhere }
+.print[data-color="gray"] { background: #cbd0c9; color: #243232 }
+.print small { font-size: 11px; opacity: .8 }
+.print b { font: 700 20px/1.4 "Arial",sans-serif; margin: 10px 0 3px }
+.print strong { font: 700 54px/1 "Arial",sans-serif }
+.details { padding: 18px }
+h2 { display: inline; font-size: 18px }
+.state { float: right; font-size: 14px; color: #405e52 }
+form { display: grid; gap: 10px; margin: 18px 0 0 }
+form label { display: grid; grid-template-columns: 3em 1fr; align-items: center }
+input, select, button { font: inherit; border: 1px solid #98a79d; padding: 7px 9px; border-radius: 3px }
+input { min-width: 0; width: 100% }
+button { cursor: pointer; background: #fff; color: #26382f }
+.approve { width: 100%; background: #244938; color: #fff }
+button:disabled { opacity: .5; cursor: default }
+.errors { color: #9e3c20; font-size: 14px }
