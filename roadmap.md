@@ -6,7 +6,7 @@
 
 仓库已包含中文三人校对页、共用的确认规则和自动测试。先给三件背印分别确认；改第一人的昵称，另外两件仍有效；改公共配色，全队都要重认。相同内容再次保存时保留确认。同号检查保留印字中的前导零，同时提示 7 与 07 冲突。操作方法见 [README](README.md)。
 
-已对照旧版 Uniform Studio 的源码：项目 JSON 为 `version: 1`，`colorway` 为配色，`views` 分别保存 front、back、left、right 的有序图层。文字、标记、图片均有元素 ID 和变换参数，现有 SVG 和打印路径可作为复用起点。公开仓库采用原创虚构样例，旧版素材与编辑器的导入和对接由 [#3](https://github.com/Geemir/TeamProof/issues/3) 跟踪。
+四视图选稿入口支持 Uniform Studio v1 文件往返、逐图层编辑、人工选稿和可选模型候选。当前稿与候选共用画布边界及矩形禁放区预检。模型接口已通过模拟服务验证，真实提供方需用自己的配置联调。[使用说明](README.md#四视图选稿) · [#3](https://github.com/Geemir/TeamProof/issues/3)
 
 ## 可行性与取舍
 
