@@ -1,14 +1,21 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
+import { studioCandidates } from './src/studio-api.js'
 
 const routes = new Map([
   ['/', ['web/index.html', 'text/html']],
+  ['/studio', ['web/studio.html', 'text/html']],
+  ['/studio.css', ['web/studio.css', 'text/css']],
+  ['/studio-app.js', ['web/studio-app.js', 'text/javascript']],
+  ['/studio-render.js', ['web/studio-render.js', 'text/javascript']],
+  ['/src/studio.js', ['src/studio.js', 'text/javascript']],
   ['/app.js', ['web/app.js', 'text/javascript']],
   ['/style.css', ['web/style.css', 'text/css']],
   ['/src/proof.js', ['src/proof.js', 'text/javascript']]
 ])
 
 const server = createServer(async (request, response) => {
+  if (request.url.split('?')[0] === '/api/studio/candidates') return studioCandidates(request, response)
   const asset = routes.get(request.url.split('?')[0])
   if (!asset || request.method !== 'GET') {
     response.writeHead(404).end()

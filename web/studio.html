@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>四视图选稿 · 队样 TeamProof</title>
+  <link rel="stylesheet" href="/style.css" /><link rel="stylesheet" href="/studio.css" />
+  <main>
+    <header>
+      <a href="/">返回团服校对</a>
+      <h1>四视图选稿</h1>
+    </header>
+    <div class="controls">
+      <label>导入 v1 项目 <input type="file" accept=".json,application/json" id="file" /></label
+      ><button id="save">下载当前稿 JSON</button>
+    </div>
+    <p id="notice" role="status"></p>
+    <label
+      >视图
+      <select id="view">
+        <option value="front">正面</option>
+        <option value="back">背面</option>
+        <option value="left">左侧</option>
+        <option value="right">右侧</option>
+      </select></label
+    >
+    <div class="workspace">
+      <section>
+        <h2>当前稿</h2>
+        <div id="original"></div>
+      </section>
+      <section>
+        <h2>编辑图层</h2>
+        <form id="edit">
+          <label>图层<select id="layer"></select></label>
+          <label id="text-row">文字<input id="text" maxlength="160" /></label>
+          <label>横坐标<input id="x" type="number" min="0" max="600" step="any" required /></label>
+          <label>纵坐标<input id="y" type="number" min="0" max="550" step="any" required /></label>
+          <label>尺寸<input id="size" type="number" min="1" max="600" step="any" required /></label>
+          <label>角度<input id="angle" type="number" min="-360" max="360" step="any" required /></label>
+          <button>应用图层修改</button>
+        </form>
+      </section>
+    </div>
+    <section>
+      <h2>生成排版候选</h2>
+      <form id="brief">
+        <fieldset>
+          <legend>参与排版的文字（按图层顺序读取）</legend>
+          <div id="selection"></div>
+        </fieldset>
+        <label
+          >读向<select id="direction">
+            <option value="up">自下向上</option>
+            <option value="down">自上向下</option>
+            <option value="right">从左至右</option>
+            <option value="left">从右至左</option>
+          </select></label
+        >
+        <label>字层中心距<input id="gap" type="number" value="35" min="1" max="100" required /></label>
+        <label>本视图禁放区<input id="zone" placeholder="横坐标,纵坐标,宽,高（可留空）" /></label>
+        <div>
+          <button value="manual">比较手选模板</button> <button value="model">请求模型候选</button>
+        </div>
+      </form>
+    </section>
+    <div id="choices" aria-live="polite"></div>
+  </main>
+  <script type="module" src="/studio-app.js"></script>
+</html>
