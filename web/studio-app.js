@@ -7,6 +7,7 @@ import {
   manualLayouts,
 } from '/src/studio.js'
 import { picture } from '/studio-render.js'
+import { mountPreflight } from '/preflight-panel.js'
 
 const $ = (id) => document.getElementById(id)
 const storageKey = 'teamproof.studio.v1'
@@ -29,7 +30,11 @@ try {
   info('未能读取本机草稿，已打开三人试单模板')
 }
 
+const preflight = mountPreflight(() => ({ project, orderId }), () =>
+  localStorage.setItem(storageKey, JSON.stringify({ orderId, project })))
+
 function keep(message) {
+  preflight.designChanged()
   try {
     localStorage.setItem(storageKey, JSON.stringify({ orderId, project }))
     info(message)
@@ -141,6 +146,7 @@ function refresh(selectedId) {
   }
   fillEditor()
   drawOriginal()
+  preflight.syncView()
 }
 
 $('file').onchange = async (event) => {

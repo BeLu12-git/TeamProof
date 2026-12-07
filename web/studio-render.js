@@ -74,7 +74,7 @@ function markArt(k, col) {
       )
   }
 }
-function artwork(e, p, interactive = false) {
+export function artwork(e, p, interactive = false) {
   let body = ''
   const color = slot(e, p),
     t = e.kind === 'text'

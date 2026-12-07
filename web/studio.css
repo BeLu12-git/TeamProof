@@ -40,3 +40,25 @@
 #edit [hidden] {
   display: none;
 }
+#preflight {
+  margin-top: 2rem;
+}
+#preflight label {
+  display: inline-block;
+  margin: 0.4rem;
+}
+#pf-csv {
+  display: block;
+  width: min(68ch, 75vw);
+}
+#pf-preview svg {
+  display: block;
+  width: min(100%, 390px);
+}
+#pf-preview [data-id] {
+  cursor: pointer;
+}
+#pf-members button[aria-pressed='true'],
+#pf-issues button[aria-current='true'] {
+  outline: 2px solid currentColor;
+}
