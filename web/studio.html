@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>四视图选稿 · 队样 TeamProof</title>
+  <link rel="stylesheet" href="/style.css" /><link rel="stylesheet" href="/studio.css" />
+  <main>
+    <header>
+      <a href="/">返回团服校对</a>
+      <h1>四视图选稿</h1>
+    </header>
+    <div class="controls">
+      <label>导入 v1 项目 <input type="file" accept=".json,application/json" id="file" /></label
+      ><button id="save">下载当前稿 JSON</button>
+    </div>
+    <p id="notice" role="status"></p>
+    <label
+      >视图
+      <select id="view">
+        <option value="front">正面</option>
+        <option value="back">背面</option>
+        <option value="left">左侧</option>
+        <option value="right">右侧</option>
+      </select></label
+    >
+    <div class="workspace">
+      <section>
+        <h2>当前稿</h2>
+        <div id="original"></div>
+      </section>
+      <section>
+        <h2>编辑图层</h2>
+        <form id="edit">
+          <label>图层<select id="layer"></select></label>
+          <label id="text-row">文字<input id="text" maxlength="160" /></label>
+          <label>横坐标<input id="x" type="number" min="0" max="600" step="any" required /></label>
+          <label>纵坐标<input id="y" type="number" min="0" max="550" step="any" required /></label>
+          <label>尺寸<input id="size" type="number" min="1" max="600" step="any" required /></label>
+          <label>角度<input id="angle" type="number" min="-360" max="360" step="any" required /></label>
+          <button>应用图层修改</button>
+        </form>
+      </section>
+    </div>
+    <section>
+      <h2>生成排版候选</h2>
+      <form id="brief">
+        <fieldset>
+          <legend>参与排版的文字（按图层顺序读取）</legend>
+          <div id="selection"></div>
+        </fieldset>
+        <label
+          >读向<select id="direction">
+            <option value="up">自下向上</option>
+            <option value="down">自上向下</option>
+            <option value="right">从左至右</option>
+            <option value="left">从右至左</option>
+          </select></label
+        >
+        <label>字层中心距<input id="gap" type="number" value="35" min="1" max="100" required /></label>
+        <label>本视图禁放区<input id="zone" placeholder="横坐标,纵坐标,宽,高（可留空）" /></label>
+        <div>
+          <button value="manual">比较手选模板</button> <button value="model">请求模型候选</button>
+        </div>
+      </form>
+    </section>
+    <div id="choices" aria-live="polite"></div>
+    <section id="preflight">
+      <h2>整队印前预检</h2>
+      <p>
+        先为当前视图核对印区。检查弧排时，在上方勾选字层并选好读向，以正确稿记录基准曲线，再校对后续改稿。
+      </p>
+      <label>当前视图印区（横坐标,纵坐标,宽,高）<input id="pf-area" /></label>
+      <label>目标字串 <input id="pf-word" /></label>
+      <label>字母相对切线的角度 <input id="pf-offset" type="number" step="any" value="90" /></label>
+      <button type="button" id="pf-baseline">记录基准曲线</button>
+      <button type="button" id="pf-clear-arc">移除当前基准</button>
+      <p id="pf-arc-note"></p>
+      <label
+        >背面昵称图层
+        <select id="pf-nickname"></select
+      ></label>
+      <label
+        >背面号码图层
+        <select id="pf-number"></select
+      ></label>
+      <p>
+        <label>导入名单 CSV <input id="pf-file" type="file" accept=".csv,text/csv" /></label> ·
+        <a href="/examples/preflight.csv" download>下载 12 人错样</a>
+      </p>
+      <label>名单 CSV（可直接修改）<textarea id="pf-csv" rows="5"></textarea></label>
+      <button type="button" id="pf-run">运行整队预检</button>
+      <p id="pf-status" role="status"></p>
+      <ul id="pf-issues"></ul>
+      <h3>逐件核对</h3>
+      <div id="pf-members"></div>
+      <p id="pf-location" aria-live="polite"></p>
+      <div id="pf-preview"></div>
+      <button type="button" id="pf-confirm" hidden>记录本机校对确认</button>
+    </section>
+  </main>
+  <script type="module" src="/studio-app.js"></script>
+</html>

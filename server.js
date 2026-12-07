@@ -1,5 +1,6 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
+import { studioCandidates } from './src/studio-api.js'
 import { timingSafeEqual } from 'node:crypto'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -10,6 +11,15 @@ import { deliveryFiles, freezeSnapshot } from './src/delivery.js'
 
 const assets = new Map([
   ['/', ['web/index.html', 'text/html']],
+  ['/studio', ['web/studio.html', 'text/html']],
+  ['/studio.css', ['web/studio.css', 'text/css']],
+  ['/studio-app.js', ['web/studio-app.js', 'text/javascript']],
+  ['/studio-render.js', ['web/studio-render.js', 'text/javascript']],
+  ['/preflight-panel.js', ['web/preflight-panel.js', 'text/javascript']],
+  ['/inspect-print.js', ['web/inspect-print.js', 'text/javascript']],
+  ['/src/preflight.js', ['src/preflight.js', 'text/javascript']],
+  ['/examples/preflight.csv', ['examples/preflight.csv', 'text/csv']],
+  ['/src/studio.js', ['src/studio.js', 'text/javascript']],
   ['/app.js', ['web/app.js', 'text/javascript']],
   ['/style.css', ['web/style.css', 'text/css']]
 ])
@@ -107,6 +117,8 @@ export function createTeamProofServer({ dataFile, payment = null }) {
         }).end()
         return
       }
+
+      if (pathname === '/api/studio/candidates') return await studioCandidates(request, response)
 
       const memberPage = /^\/member\/[\w-]+$/.test(pathname)
       const asset = assets.get(memberPage ? '/' : pathname)

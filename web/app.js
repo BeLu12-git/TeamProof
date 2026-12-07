@@ -196,7 +196,9 @@ function renderOrganizer(project) {
   const anchor = link('查看本单交付', '#delivery', false)
   anchor.className = 'jump'
   checkout.id = 'delivery'
-  header.append(anchor)
+  const studio = link('打开四视图编辑器与整队预检', '/studio')
+  studio.className = 'jump'
+  header.append(anchor, ' ', studio)
   app.replaceChildren(header, team, list, checkout)
 }
 
